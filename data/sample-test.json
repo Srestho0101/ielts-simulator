@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "id": "test-2025-06-001",
+    "title": "IELTS Academic Mock Test #1",
+    "version": "1.0",
+    "created": "2025-06-23"
+  },
+  "modules": {
+    "listening": {
+      "timeLimitSeconds": 1800,
+      "sections": [
+        {
+          "sectionId": "L-S1",
+          "title": "Section 1: Hotel Booking",
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+          "transcript": "Agent: Good morning, Lakeside Hotel, how can I help you?\nCaller: Hello, I'd like to book a room for next week...",
+          "questions": [
+            {
+              "questionId": "L-S1-Q1",
+              "questionNumber": 1,
+              "type": "fill-in-the-blank",
+              "prompt": "The caller wants to arrive on ____.",
+              "evaluation": ["monday", "mon"]
+            },
+            {
+              "questionId": "L-S1-Q2",
+              "questionNumber": 2,
+              "type": "fill-in-the-blank",
+              "prompt": "The room costs ____ per night.",
+              "evaluation": ["85", "£85", "85 pounds", "eighty-five pounds", "eighty five pounds"]
+            },
+            {
+              "questionId": "L-S1-Q3",
+              "questionNumber": 3,
+              "type": "multiple-choice",
+              "prompt": "What type of room does the caller prefer?",
+              "labels": ["A. Single room", "B. Double room", "C. Suite"],
+              "evaluation": ["b"]
+            },
+            {
+              "questionId": "L-S1-Q4",
+              "questionNumber": 4,
+              "type": "fill-in-the-blank",
+              "prompt": "The caller's surname is ____.",
+              "evaluation": ["henderson", "henderson"]
+            }
+          ]
+        },
+        {
+          "sectionId": "L-S2",
+          "title": "Section 2: City Tour Guide",
+          "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+          "questions": [
+            {
+              "questionId": "L-S2-Q5",
+              "questionNumber": 5,
+              "type": "multiple-choice",
+              "prompt": "The museum was founded in which year?",
+              "labels": ["A. 1887", "B. 1902", "C. 1923", "D. 1951"],
+              "evaluation": ["b"],
+              "explanation": "The guide states the museum was established in 1902 during the Victorian era."
+            },
+            {
+              "questionId": "L-S2-Q6",
+              "questionNumber": 6,
+              "type": "fill-in-the-blank",
+              "prompt": "The tour lasts approximately ____ hours.",
+              "evaluation": ["2", "2 hours", "two", "two hours"]
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "timeLimitSeconds": 3600,
+      "passages": [
+        {
+          "passageId": "R-P1",
+          "title": "The Psychology of Colour",
+          "subtitle": "Adapted from the Journal of Experimental Psychology",
+          "body": "A\n\nColour is one of the most powerful tools in the human visual experience. Long before psychology emerged as a formal discipline, artists and architects had intuitively understood that certain hues could alter mood, perception, and even physiological responses. A room painted deep crimson feels warmer than one painted in pale blue, even when the temperature is identical.\n\nB\n\nResearch conducted in the mid-twentieth century began to quantify what artists had long suspected. Heinz Werner, a developmental psychologist working in the 1950s, demonstrated that subjects exposed to red light reported feeling warmer, while those under blue light reported lower perceived temperatures — differences of several degrees Celsius despite identical thermometer readings.\n\nC\n\nThe commercial world was quick to exploit these findings. Fast-food chains adopted red and yellow in their branding, exploiting the association of red with urgency and appetite stimulation. Banks and financial institutions gravitated toward blue, leveraging its associations with calm, stability, and trustworthiness. These were rarely coincidences; they were deliberate strategies informed by a growing body of colour psychology research.\n\nD\n\nCross-cultural studies have complicated the picture considerably. White, which carries connotations of purity and weddings in Western cultures, is the colour of mourning in many East Asian traditions. Green, associated with nature and tranquillity in the English-speaking world, has different symbolic readings across the globe. Researchers must therefore be careful to distinguish between universal physiological responses — which appear to be real but modest — and culturally learned colour associations, which are far more variable.\n\nE\n\nThe most recent frontier in colour psychology involves its interaction with digital interfaces. Studies published in the late 2010s found that the blue-white light emitted by smartphone screens suppresses melatonin production, disrupting sleep cycles far more than equivalent warm-toned light sources. Interface designers are now under pressure to incorporate colour temperature as an accessibility consideration, not merely an aesthetic one.",
+          "questions": [
+            {
+              "questionId": "R-P1-Q1",
+              "questionNumber": 1,
+              "type": "tfng",
+              "prompt": "Artists were aware of colour's psychological effects before psychologists formally studied it.",
+              "evaluation": ["true"],
+              "explanation": "Paragraph A states artists and architects had 'intuitively understood' colour effects 'long before psychology emerged as a formal discipline.'"
+            },
+            {
+              "questionId": "R-P1-Q2",
+              "questionNumber": 2,
+              "type": "tfng",
+              "prompt": "Werner's experiments showed that blue light caused rooms to drop by several degrees Celsius.",
+              "evaluation": ["false"],
+              "explanation": "The passage says temperature readings were identical; only perceived temperature differed."
+            },
+            {
+              "questionId": "R-P1-Q3",
+              "questionNumber": 3,
+              "type": "tfng",
+              "prompt": "All major bank chains use blue branding.",
+              "evaluation": ["not given"],
+              "explanation": "The passage says banks 'gravitated toward blue' but does not claim all banks use blue."
+            },
+            {
+              "questionId": "R-P1-Q4",
+              "questionNumber": 4,
+              "type": "multiple-choice",
+              "prompt": "According to paragraph D, cross-cultural studies show that:",
+              "labels": [
+                "A. Universal colour responses do not exist.",
+                "B. White always represents mourning in Asia.",
+                "C. Culturally learned associations vary more than physiological responses.",
+                "D. Green has no universal symbolic meaning."
+              ],
+              "evaluation": ["c"],
+              "explanation": "Paragraph D explicitly distinguishes universal physiological responses (real but modest) from culturally learned associations (far more variable)."
+            },
+            {
+              "questionId": "R-P1-Q5",
+              "questionNumber": 5,
+              "type": "fill-in-the-blank",
+              "prompt": "The blue-white light from screens suppresses ____ production, affecting sleep.",
+              "evaluation": ["melatonin"],
+              "explanation": "Paragraph E directly states: 'suppresses melatonin production'."
+            },
+            {
+              "questionId": "R-P1-Q6",
+              "questionNumber": 6,
+              "type": "sentence-completion",
+              "prompt": "Interface designers now treat colour temperature as an ____ consideration, not just an aesthetic one.",
+              "evaluation": ["accessibility"],
+              "explanation": "The final sentence of paragraph E uses this exact phrasing."
+            }
+          ]
+        },
+        {
+          "passageId": "R-P2",
+          "title": "Rewilding Europe's Rivers",
+          "subtitle": "Based on a report by the European Environment Agency",
+          "body": "A\n\nFor most of the twentieth century, European river management was dominated by a single imperative: control. Flood barriers, channelisation projects, and hydroelectric dams transformed thousands of kilometres of natural waterway into engineered infrastructure. The rivers still flowed, but the complex ecosystems that had evolved alongside them — floodplain forests, beaver meadows, migratory fish corridors — were largely eliminated.\n\nB\n\nThe rewilding movement represents a philosophical reversal of this approach. Rather than managing rivers for human benefit at the expense of ecological complexity, rewilding advocates argue that rivers should be allowed to find their own courses, deposit their own sediment, and support the species that evolved to live within their dynamic regimes. The results, where attempted, have been striking.\n\nC\n\nIn the United Kingdom, the removal of the Elwha dams in Washington State — though geographically American — is frequently cited as a model for European projects. Within three years of dam removal, salmon had returned to spawning grounds they had been absent from for nearly a century. Sediment deposition rebuilt river deltas that had been starved of material for decades. Native vegetation returned without planting.\n\nD\n\nEuropean projects have followed a similar logic. Along the Isar River in Bavaria, embankment removal has allowed the river to widen by up to 90 metres in some sections, reducing flood risk downstream by giving water room to spread across natural floodplains rather than concentrating it in a narrow, fast channel.\n\nE\n\nCritics of rewilding raise legitimate concerns. Agricultural land adjacent to rivers may be reclaimed by natural processes, threatening livelihoods that depend on stable, predictable water boundaries. The economic calculus is genuinely complex: flood damage prevented in one area may be offset by agricultural losses elsewhere. Successful rewilding projects have generally required sustained negotiation between conservation bodies, government agencies, and affected landowners.",
+          "questions": [
+            {
+              "questionId": "R-P2-Q7",
+              "questionNumber": 7,
+              "type": "tfng",
+              "prompt": "Twentieth-century river management prioritised ecological preservation.",
+              "evaluation": ["false"]
+            },
+            {
+              "questionId": "R-P2-Q8",
+              "questionNumber": 8,
+              "type": "tfng",
+              "prompt": "The Elwha dam removal took place in Europe.",
+              "evaluation": ["false"],
+              "explanation": "Paragraph C explicitly states the Elwha project is 'geographically American.'"
+            },
+            {
+              "questionId": "R-P2-Q9",
+              "questionNumber": 9,
+              "type": "tfng",
+              "prompt": "Salmon returned to Elwha spawning grounds within five years of dam removal.",
+              "evaluation": ["not given"],
+              "explanation": "The passage says 'within three years' — but does not address the five-year timeframe, making this NOT GIVEN. (Note: 'false' would also be defensible, but 'not given' is the intended answer as the claim is not directly contradicted.)"
+            },
+            {
+              "questionId": "R-P2-Q10",
+              "questionNumber": 10,
+              "type": "fill-in-the-blank",
+              "prompt": "Along the Isar River, embankment removal allowed the river to widen by up to ____ metres.",
+              "evaluation": ["90", "90 metres", "ninety", "ninety metres"]
+            },
+            {
+              "questionId": "R-P2-Q11",
+              "questionNumber": 11,
+              "type": "multiple-choice",
+              "prompt": "What is the author's view of critics of rewilding?",
+              "labels": [
+                "A. Their concerns are exaggerated and uninformed.",
+                "B. Their concerns are valid and worth considering.",
+                "C. They are primarily motivated by economic self-interest.",
+                "D. Their objections have been thoroughly disproven."
+              ],
+              "evaluation": ["b"],
+              "explanation": "Paragraph E says critics 'raise legitimate concerns' — signalling the author takes these seriously."
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "timeLimitSeconds": 3600,
+      "tasks": [
+        {
+          "taskId": "W-T1",
+          "taskNumber": 1,
+          "prompt": "The graph below shows the average monthly temperatures in three cities — London, Madrid, and Oslo — over the course of one year.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/1200px-Cat03.jpg",
+          "imageAlt": "Bar chart showing average monthly temperatures for London, Madrid, and Oslo",
+          "minimumWords": 150,
+          "suggestedTime": 20,
+          "sampleAnswer": "The graph illustrates the average monthly temperatures experienced in London, Madrid, and Oslo throughout a single year. Overall, Madrid records the highest temperatures consistently, while Oslo experiences the most extreme seasonal variation.\n\nOslo begins the year with temperatures well below freezing, reaching approximately -5°C in January, before climbing steadily to a peak of around 18°C in July. London follows a similar pattern but with considerably less variation, ranging from approximately 4°C in winter to 19°C in summer. Madrid, by contrast, experiences hot summers exceeding 30°C in July and August, while its winters remain mild at around 6–8°C.\n\nAll three cities follow a broadly similar seasonal curve, with temperatures peaking in mid-summer and reaching their lowest in January and February. However, the amplitude of that variation differs significantly: Oslo's annual range spans roughly 23°C, compared with approximately 15°C for London and Madrid. In the summer months, the differences between cities narrow considerably, with all three reaching comparable warm temperatures between June and August."
+        },
+        {
+          "taskId": "W-T2",
+          "taskNumber": 2,
+          "prompt": "Some people believe that universities should focus exclusively on academic and theoretical education. Others argue that universities should also prepare students for practical employment skills.\n\nDiscuss both views and give your own opinion.",
+          "minimumWords": 250,
+          "suggestedTime": 40,
+          "sampleAnswer": "The debate over whether universities should prioritise theoretical knowledge or practical vocational skills reflects a deeper disagreement about the purpose of higher education itself. While both perspectives carry merit, a balanced approach that incorporates elements of both is likely to serve students and society most effectively.\n\nProponents of purely academic education argue that universities occupy a unique intellectual space, one that should not be reduced to job training. The cultivation of critical thinking, analytical rigour, and the capacity for independent inquiry are capacities that extend far beyond any specific employment context. A philosophy graduate who has learned to construct and evaluate arguments possesses transferable skills that no vocational programme can fully replicate.\n\nHowever, critics of this view observe that academic isolation from the realities of employment leaves many graduates poorly equipped for the workplace. Employers consistently report gaps in communication, project management, and teamwork skills among new graduates. If universities fail to address these needs, students face the double burden of academic debt and inadequate preparation for the careers they pursue.\n\nIn my view, the binary framing of this debate is unhelpful. The strongest university programmes successfully integrate both dimensions: rigorous theoretical foundations supported by practical application through internships, project-based assessments, and industry partnerships. A medical degree is both intensely academic and intensely practical; there is no reason this model cannot be extended more broadly.\n\nIn conclusion, while the academic mission of universities must be protected, institutions that entirely neglect employment preparation risk failing the students who invest significantly in their futures. A thoughtful synthesis of both approaches represents the most responsible path forward."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "IELTS Mock Test JSON Schema v1.0 — Hand this entire file to an LLM as a generation instruction.",
+  "title": "IELTSTest",
+  "type": "object",
+  "required": ["meta", "modules"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["id", "title", "version", "created"],
+      "properties": {
+        "id":      { "type": "string", "description": "Unique test ID, e.g. 'test-2025-06-001'" },
+        "title":   { "type": "string", "description": "Human-readable test title, e.g. 'IELTS Academic Mock Test #1'" },
+        "version": { "type": "string", "description": "Schema version this test targets, always '1.0'" },
+        "created": { "type": "string", "format": "date", "description": "ISO 8601 date, e.g. '2025-06-23'" }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "properties": {
+        "listening": { "$ref": "#/definitions/listeningModule" },
+        "reading":   { "$ref": "#/definitions/readingModule" },
+        "writing":   { "$ref": "#/definitions/writingModule" }
+      }
+    }
+  },
+
+  "definitions": {
+
+    "listeningModule": {
+      "type": "object",
+      "required": ["timeLimitSeconds", "sections"],
+      "properties": {
+        "timeLimitSeconds": { "type": "integer", "description": "Total allowed time in seconds. Official = 1800 (30 min + 10 min transfer)." },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/definitions/listeningSection" }
+        }
+      }
+    },
+
+    "listeningSection": {
+      "type": "object",
+      "required": ["sectionId", "title", "audioUrl", "questions"],
+      "properties": {
+        "sectionId": { "type": "string", "description": "e.g. 'L-S1'" },
+        "title":     { "type": "string", "description": "e.g. 'Section 1: A conversation about a lost item'" },
+        "audioUrl":  {
+          "type": "string",
+          "format": "uri",
+          "description": "Direct URL to an MP3/OGG audio file. Use a raw GitHub URL or any CORS-accessible endpoint."
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Optional full transcript shown after test. Plain text, newlines allowed."
+        },
+        "questions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/question" }
+        }
+      }
+    },
+
+    "readingModule": {
+      "type": "object",
+      "required": ["timeLimitSeconds", "passages"],
+      "properties": {
+        "timeLimitSeconds": { "type": "integer", "description": "Official = 3600 (60 min)" },
+        "passages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "#/definitions/readingPassage" }
+        }
+      }
+    },
+
+    "readingPassage": {
+      "type": "object",
+      "required": ["passageId", "title", "body", "questions"],
+      "properties": {
+        "passageId":  { "type": "string", "description": "e.g. 'R-P1'" },
+        "title":      { "type": "string", "description": "Passage title / heading." },
+        "subtitle":   { "type": "string", "description": "Optional source attribution." },
+        "body":       {
+          "type": "string",
+          "description": "Full passage text. Use \\n\\n to separate paragraphs. Paragraph labels like 'A\\n\\n' are fine. HTML is NOT supported — plain text only."
+        },
+        "questions":  {
+          "type": "array",
+          "items": { "$ref": "#/definitions/question" }
+        }
+      }
+    },
+
+    "writingModule": {
+      "type": "object",
+      "required": ["timeLimitSeconds", "tasks"],
+      "properties": {
+        "timeLimitSeconds": { "type": "integer", "description": "Official = 3600 (60 min)" },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "$ref": "#/definitions/writingTask" }
+        }
+      }
+    },
+
+    "writingTask": {
+      "type": "object",
+      "required": ["taskId", "taskNumber", "prompt", "minimumWords"],
+      "properties": {
+        "taskId":        { "type": "string", "description": "e.g. 'W-T1'" },
+        "taskNumber":    { "type": "integer", "enum": [1, 2] },
+        "prompt":        { "type": "string", "description": "Full task prompt shown to the candidate." },
+        "imageUrl":      { "type": "string", "format": "uri", "description": "Optional chart/diagram image for Task 1." },
+        "imageAlt":      { "type": "string", "description": "Alt text for the image." },
+        "minimumWords":  { "type": "integer", "description": "Task 1 = 150, Task 2 = 250." },
+        "suggestedTime": { "type": "integer", "description": "Suggested minutes: Task 1 = 20, Task 2 = 40." },
+        "sampleAnswer":  { "type": "string", "description": "Optional band-9 sample answer for review mode." }
+      }
+    },
+
+    "question": {
+      "type": "object",
+      "required": ["questionId", "questionNumber", "type", "prompt"],
+      "properties": {
+        "questionId":     { "type": "string", "description": "Globally unique within the test. e.g. 'R-P1-Q3', 'L-S2-Q14'." },
+        "questionNumber": { "type": "integer", "description": "Official number shown on screen, e.g. 1–40." },
+        "type": {
+          "type": "string",
+          "enum": ["fill-in-the-blank", "multiple-choice", "tfng", "matching", "sentence-completion"],
+          "description": "Question type key. Controls which UI widget renders."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "The question stem. For fill-in-the-blank, use '____' as the blank placeholder."
+        },
+        "labels": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "For multiple-choice: the option labels in display order, e.g. ['A. Paris', 'B. London', 'C. Berlin']. For matching: the right-column items. For tfng: omit (TRUE/FALSE/NOT GIVEN auto-generated)."
+        },
+        "evaluation": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "CRITICAL: All accepted correct answers in STRICT LOWERCASE. Include all plausible variations the candidate might write. e.g. ['5 cm', '5 centimeters', 'five cm', 'five centimeters']. For multiple-choice: single letter only, e.g. ['b']. For tfng: 'true', 'false', or 'not given'. For matching: the exact matching label text in lowercase."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Optional post-test explanation of why this answer is correct. Plain text."
+        }
+      }
+    }
+  }
+}

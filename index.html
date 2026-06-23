@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Computer-Delivered IELTS Mock Test Simulator — Listening, Reading, Writing">
+  <title>IELTS Mock Test Simulator</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: LOADER
+     ══════════════════════════════════════════════════════════ -->
+<section id="screen-loader" class="screen active" aria-label="Loading">
+  <div class="loader-logo">IELTS<span>Sim</span></div>
+  <div class="loader-sub">Computer-Delivered Mock Test</div>
+  <div class="loader-spinner" role="status" aria-label="Loading test data"></div>
+  <div class="loader-status" id="loader-status">Initialising…</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: CONFIG (URL Input)
+     ══════════════════════════════════════════════════════════ -->
+<section id="screen-config" class="screen" aria-label="Configure test source">
+  <div class="config-card">
+    <h1>Load Test Bank</h1>
+    <p class="config-subtitle">Enter a URL pointing to a JSON test bank. The file must follow the IELTSSim v1.0 schema.</p>
+
+    <form id="config-form" novalidate>
+      <label class="field-label" for="config-url-input">Test Bank URL</label>
+      <input
+        class="field-input"
+        id="config-url-input"
+        type="url"
+        placeholder="https://raw.githubusercontent.com/you/repo/main/tests/test-001.json"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <div class="field-hint">Paste any CORS-accessible raw URL — GitHub raw links work perfectly.</div>
+
+      <div style="margin-top:20px;">
+        <button type="submit" class="btn btn-primary btn-lg" id="config-load-btn" style="width:100%;">
+          Load Test →
+        </button>
+      </div>
+    </form>
+
+    <div class="config-divider">or</div>
+
+    <button id="config-use-sample" class="btn btn-secondary" style="width:100%;">
+      Use bundled sample test
+    </button>
+
+    <div class="config-error hidden" id="config-error" style="display:none;"></div>
+
+    <details style="margin-top:24px;">
+      <summary style="font-size:0.8rem;color:#6B7280;cursor:pointer;">JSON schema &amp; LLM prompt instructions</summary>
+      <div style="margin-top:10px;padding:14px;background:#F7F8FA;border-radius:4px;font-size:0.78rem;line-height:1.7;color:#374151;">
+        <strong>Hand this to any LLM to generate compatible tests:</strong><br><br>
+        "Generate a complete IELTS mock test as a JSON object that strictly conforms to the schema at <code>./data/schema.json</code> in the IELTSSim repository.
+        Include one listening module (2 sections, 6+ questions), one reading module (2 passages, 10+ questions including fill-in-the-blank, multiple-choice, and tfng types),
+        and one writing module (2 tasks). All <code>evaluation</code> arrays must contain strictly lowercase accepted answers including common abbreviations and number variants.
+        Return only the JSON object with no markdown fencing."
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: HOME (Module Selection)
+     ══════════════════════════════════════════════════════════ -->
+<section id="screen-home" class="screen" aria-label="Test home">
+  <header class="app-header">
+    <div class="app-header-logo">IELTS<span>Sim</span></div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="app-header-meta" id="home-test-id"></div>
+      <button class="btn btn-ghost btn-sm" style="color:#93C5FD;border-color:rgba(147,197,253,0.3);" id="btn-change-url">
+        ⚙ Change Test
+      </button>
+    </div>
+  </header>
+
+  <div class="home-body">
+    <h1 class="home-title" id="home-test-title">Loading…</h1>
+    <p class="home-sub">Select a module to begin. Each module is timed independently. Your answers are not saved between sessions.</p>
+
+    <div class="module-cards" id="module-cards">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="info-box">
+      <h3>Test Conditions</h3>
+      <ul>
+        <li>Each module has its own countdown timer. Work without interruption.</li>
+        <li>Listening: play audio once and answer while listening.</li>
+        <li>Reading: the passage is displayed alongside questions.</li>
+        <li>Writing: aim to meet the minimum word count for each task.</li>
+        <li>Results and model answers are shown after submission.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: TEST ENVIRONMENT
+     ══════════════════════════════════════════════════════════ -->
+<section id="screen-test" class="screen" aria-label="Test in progress">
+
+  <!-- Top bar -->
+  <div class="test-topbar" role="banner">
+    <div class="test-topbar-left">
+      <span class="test-module-label" id="test-module-label">MODULE</span>
+      <span class="test-section-label" id="test-section-label"></span>
+    </div>
+    <div class="test-topbar-right">
+      <div class="timer-block" title="Time remaining">
+        <span class="timer-icon" aria-hidden="true">⏱</span>
+        <span class="timer-display" id="timer-display" role="timer" aria-live="off">00:00</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="color:#CBD5E1;border-color:rgba(203,213,225,0.2);"
+        onclick="showModal('modal-submit')" title="Submit test">
+        ⏹ Submit
+      </button>
+    </div>
+  </div>
+
+  <!-- Question navigator -->
+  <nav class="q-nav" id="q-nav" aria-label="Question navigation">
+    <span class="q-nav-label">Questions</span>
+  </nav>
+
+  <!-- Main test content area -->
+  <div class="test-body" id="test-body">
+    <!-- Populated dynamically per module -->
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="test-bottombar" id="test-bottombar">
+    <!-- Populated dynamically -->
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: RESULTS
+     ══════════════════════════════════════════════════════════ -->
+<section id="screen-results" class="screen" aria-label="Test results">
+
+  <div class="results-topbar">
+    <div class="results-topbar-title">Test Results — <span id="result-module-name"></span></div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-secondary btn-sm" id="btn-results-retake">Retake Module</button>
+      <button class="btn btn-primary btn-sm" id="btn-results-home">← Home</button>
+    </div>
+  </div>
+
+  <div class="results-body">
+
+    <!-- Summary cards -->
+    <div class="results-summary-grid">
+      <div class="summary-card">
+        <div class="summary-card-value" id="result-score">—</div>
+        <div class="summary-card-label">Score</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-value" id="result-correct-count" style="color:#15803D;">—</div>
+        <div class="summary-card-label">Correct</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-value" id="result-incorrect-count" style="color:#B91C1C;">—</div>
+        <div class="summary-card-label">Incorrect</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-value" id="result-skipped-count" style="color:#D97706;">—</div>
+        <div class="summary-card-label">Skipped</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-value" id="result-percent">—</div>
+        <div class="summary-card-label">Accuracy</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-value" id="result-band" style="font-size:1.2rem;">—</div>
+        <div class="summary-card-label">Est. Band</div>
+      </div>
+    </div>
+
+    <!-- Q&A Detail (Listening / Reading) -->
+    <div id="results-qa-section">
+      <div class="results-section-title">Question Review</div>
+      <div id="results-detail-list"></div>
+    </div>
+
+    <!-- Writing Review -->
+    <div id="results-writing-section" class="hidden">
+      <div class="results-section-title">Writing Review</div>
+      <p style="font-size:0.85rem;color:#6B7280;margin-bottom:16px;">
+        Writing is assessed holistically. Compare your response to the sample answer and self-evaluate using the official IELTS band descriptors.
+      </p>
+      <div id="results-writing-list"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MODALS
+     ══════════════════════════════════════════════════════════ -->
+
+<!-- Submit confirmation -->
+<div class="modal-overlay hidden" id="modal-submit" role="dialog" aria-modal="true" aria-labelledby="modal-submit-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-submit-title">Submit Test?</h2>
+    </div>
+    <div class="modal-body">
+      <p>Are you sure you want to submit? The timer will stop and your answers will be graded. <strong>You cannot return to the test after submitting.</strong></p>
+      <p style="margin-top:10px;font-size:0.85rem;color:#6B7280;">Any unanswered questions will be marked as skipped.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" id="btn-submit-cancel">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="btn-submit-confirm">⏹ Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm home -->
+<div class="modal-overlay hidden" id="modal-confirm-home" role="dialog" aria-modal="true" aria-labelledby="modal-home-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-home-title">Leave Test?</h2>
+    </div>
+    <div class="modal-body">
+      Your progress and answers for this module will be lost. Are you sure you want to return to the home screen?
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" id="btn-confirm-home-no">Stay in Test</button>
+      <button class="btn btn-danger btn-sm" id="btn-confirm-home-yes">Leave →</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
